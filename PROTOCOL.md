@@ -33,7 +33,8 @@ starts on the tablet:
 5. The watch remembers the code, disconnects and shows `n` big. The tablet drops the `+` from its
    name and shows `n` with "Passt" and "Nein". "Passt" keeps `k` (and the code) and shows
    "Bip 6 gekoppelt". "Nein" drops the message and opens the window again. Without an answer
-   the window closes when its 60 seconds are over.
+   the window closes when its 60 seconds are over. The watch cannot see the answer (it only
+   writes), so its number screen has "Nein" too, which forgets the code again.
 
 From then on the watch only connects to `PPP-4711` (with or without `+`), and the tablet only
 takes messages from the paired key: every score message carries `k`.
