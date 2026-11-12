@@ -30,13 +30,18 @@ starts on the tablet:
    `{"v":1,"e":"pair","k":"a1b2c3d4","dn":"Amazfit Bip 6","n":27}`. `k` is the watch's key
    (8 characters 0–9, a–z, made once on the watch and kept), `dn` the watch name for the tablet
    screen, `n` a check number 10–99, new for each pairing. A pair message without `n` is refused.
-5. The watch remembers the code, disconnects and shows `n` big. The tablet drops the `+` from its
-   name and shows `n` with "Passt" and "Nein". "Passt" keeps `k` (and the code) and shows
-   "Bip 6 gekoppelt". "Nein" drops the message and opens the window again. Without an answer
-   the window closes when its 60 seconds are over. The watch cannot see the answer (it only
-   writes), so its number screen has "Nein" too, which forgets the code again.
+5. The watch disconnects and shows `n` big. The tablet drops the `+` from its name and shows `n`
+   with "Passt" and "Nein". "Nein" drops the message and opens the window again (`PPP-4711+`).
+   Without an answer the window closes when its 60 seconds are over.
+6. "Passt" keeps `k` (and the code), shows "Bip 6 gekoppelt" and answers in the name, as the watch
+   can only scan and write: for 30 s the tablet is **`PPP-4711=27`** (`=` + the check number `n`),
+   then `PPP-4711` again.
+7. Meanwhile the watch scans for the answer (up to 62 s). Only `PPP-4711=` + its own `n` makes it
+   remember the code. `PPP-4711+` (seen more than 4 s after the pair message, when the old
+   advertisement is over) means "Nein"; no answer means not paired. "Nein" on the watch stops
+   waiting. A watch that was paired before keeps that tablet in all these cases.
 
-From then on the watch only connects to `PPP-4711` (with or without `+`), and the tablet only
+From then on the watch only connects to `PPP-4711` (also with `+` or `=27`), and the tablet only
 takes messages from the paired key: every score message carries `k`.
 
 ## Message size
