@@ -47,13 +47,16 @@ takes messages from the paired key: every score message carries `k`.
 ## Message size
 
 The watch keeps the default MTU, so one packet carries 20 bytes. Longer messages are sent as
-prepared writes and put together by the tablet. Messages up to 300 characters were tested on an
+prepared writes and put together by the tablet. One message must stay within 512 bytes (the
+largest value of a GATT characteristic); the longest score message, with two 8-character names
+and two tiebreak sets, is about 310 bytes. Messages up to 300 characters were tested on an
 Amazfit Bip 6.
 
 ## When the watch sends
 
-- on every change of the score: a point, an undo, the start of a match
-- once right after connecting (`e: "sync"`), so the panel is up to date at once
+- on every change of the score: a point, an undo
+- once right after connecting (`e: "sync"`), so the panel is up to date at once; a new match
+  arrives this way too, with a new `id`
 
 Every message carries the **whole score**, not just what changed. A lost message or a
 reconnect is fixed by the next one, undo needs nothing special, and the scoring rules stay on
@@ -77,7 +80,7 @@ Teams are always indexed `0` (team 1) and `1` (team 2).
 |---|---|---|
 | `v` | format version | `1` |
 | `id` | match id (start time in seconds); a new id means a new match | number |
-| `e` | what just happened | `start`, `point`, `game`, `set`, `match`, `switch` (change of ends), `undo`, `sync`, `end` (ended on the watch: the clock stops), `leave` (left for later with "Verlassen": the clock stops until the next message) |
+| `e` | what just happened | `point`, `game`, `set`, `match`, `switch` (change of ends), `undo`, `sync`, `end` (ended on the watch: the clock stops), `leave` (left for later with "Verlassen": the clock stops until the next message) |
 | `sw` | `1` when the players change ends now, also if `e` is `game` or `set`; left out otherwise | `1` |
 | `w` | winner of the game, set or match in `e` | `0`, `1`, `-1` (draw), `null` |
 | `n` | team names; an empty name means the default, the panel shows "TEAM 1" / "TEAM 2" in its language (e.g. "EQUIPO 1") | `[string, string]` |
@@ -95,8 +98,8 @@ Teams are always indexed `0` (team 1) and `1` (team 2).
 
 - Ignore fields you don't know. New fields can be added in version 1 without breaking older
   panels; only a change that older panels would show wrongly raises `v`.
-- Show a message with a higher `v` than you know as far as you can, and say that the app should
-  be updated.
+- Show a message with a higher `v` than you know as far as you can. It should also say that the
+  app should be updated (Padel Punto Panel 1.0.0 does not do this yet).
 
 ## Not sent
 
