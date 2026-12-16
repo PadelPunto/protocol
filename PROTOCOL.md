@@ -42,7 +42,10 @@ starts on the tablet:
    waiting. A watch that was paired before keeps that tablet in all these cases.
 
 From then on the watch only connects to `PPP-4711` (also with `+` or `=27`), and the tablet only
-takes messages from the paired key: every score message carries `k`.
+takes messages from the paired key: every score message carries `k`. A score message with another
+key (or with no watch paired) is answered with a write error (GATT status 8), so a watch that was
+unpaired on the tablet, or replaced by a newer pairing, shows it is not connected instead of
+staying green.
 
 ## Message size
 
