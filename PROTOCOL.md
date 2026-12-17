@@ -8,7 +8,7 @@ The tablet is a Bluetooth LE peripheral. The watch scans for it, connects and wr
 into one characteristic.
 
 | | |
-|---|---|
+| --- | --- |
 | Device name | `PPP-` + code (see below) |
 | Service | `e5f2a000-6b3c-4c2a-9f1e-7061646c7074` |
 | Score characteristic | `e5f2a001-6b3c-4c2a-9f1e-7061646c7074`, write |
@@ -80,7 +80,7 @@ Example: second set, 4:3 in games, 40:40 with golden point, team 1 serves.
 Teams are always indexed `0` (team 1) and `1` (team 2).
 
 | Field | Meaning | Values |
-|---|---|---|
+| --- | --- | --- |
 | `v` | format version | `1` |
 | `id` | match id (start time in seconds); a new id means a new match | number |
 | `e` | what just happened | `point`, `game`, `set`, `match`, `switch` (change of ends), `undo`, `sync`, `end` (ended on the watch: the clock stops), `leave` (left for later with "Verlassen": the clock stops until the next message) |

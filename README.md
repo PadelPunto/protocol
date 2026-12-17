@@ -5,7 +5,7 @@ speaks this protocol, so a new watch, a clicker or another app only has to follo
 [`PROTOCOL.md`](PROTOCOL.md) to work with the rest.
 
 | Repository | Role |
-|---|---|
+| --- | --- |
 | [watch-zepp](https://github.com/PadelPunto/watch-zepp) | Padel Punto for Zepp OS (Amazfit): counts and **sends** the score |
 | [app-android](https://github.com/PadelPunto/app-android) | Padel Punto Panel for Android: **shows** the score big on a tablet |
 
