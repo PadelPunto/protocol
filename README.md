@@ -17,6 +17,8 @@ speaks this protocol, so a new watch, a clicker or another app only has to follo
   can ignore keeps the version; anything that older devices would misread raises it.
 - A change to the protocol comes here first, then into the apps.
 
+Using Padel Punto rather than building for it? Guides and downloads are on the website: **[padelpunto.github.io](https://padelpunto.github.io)**.
+
 The history of `PROTOCOL.md` before it moved here (November 2026) comes from the app-android repository.
 
 ## License
